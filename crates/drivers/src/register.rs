@@ -2,7 +2,9 @@ use core::ptr::write;
 
 pub(crate) mod gpio;
 pub(crate) mod ipsr;
+pub(crate) mod pads;
 pub(crate) mod primask;
+pub(crate) mod resets;
 
 const XOR_ALIAS: usize = 0x1000;
 const SET_ALIAS: usize = 0x2000;
