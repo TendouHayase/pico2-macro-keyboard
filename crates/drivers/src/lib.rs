@@ -5,6 +5,7 @@ pub mod constant;
 mod cpu;
 pub mod interrupt;
 pub mod io;
+mod pins;
 mod register;
 pub mod time;
 pub mod utils;
