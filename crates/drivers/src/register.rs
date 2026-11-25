@@ -1,10 +1,12 @@
 use core::ptr::write;
 
 pub(crate) mod gpio;
+pub(crate) mod io;
 pub(crate) mod ipsr;
 pub(crate) mod pads;
 pub(crate) mod primask;
 pub(crate) mod resets;
+pub(crate) mod sio;
 
 const XOR_ALIAS: usize = 0x1000;
 const SET_ALIAS: usize = 0x2000;
