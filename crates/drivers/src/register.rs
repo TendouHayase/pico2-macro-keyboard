@@ -1,5 +1,6 @@
 use core::ptr::write;
 
+pub(crate) mod gpio;
 pub(crate) mod ipsr;
 pub(crate) mod primask;
 
