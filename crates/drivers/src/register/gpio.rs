@@ -1,10 +1,17 @@
 use core::ptr;
+mod pads;
+mod pins;
 
-use crate::pins::Pins;
+pub use pins::*;
 
-const GPIO_OUT: *const u32 = 0x010 as *const u32;
-const GPIO_HI_OUT: *const u32 = 0x014 as *const u32;
+
+use crate::register::{gpio::pins::Pins, sio::SIO_BASE_ADDR};
+
+const GPIO_OUT_OFFSET: usize = 0x010;
+const GPIO_OUT_ADDR: usize = SIO_BASE_ADDR + GPIO_OUT_OFFSET;
+const GPIO_HI_OUT_OFFSET: usize = 0x014;
+const GPIO_HI_OUT_ADDR: usize = SIO_BASE_ADDR + GPIO_HI_OUT_OFFSET;
 
 pub(crate) fn read(gpio: Pins) -> bool {
-    return unsafe { (ptr::read(GPIO_OUT) & (1 << gpio as usize)) != 0 };
+    return unsafe { (ptr::read(GPIO_OUT_ADDR as *const u32) & (1 << gpio as usize)) != 0 };
 }

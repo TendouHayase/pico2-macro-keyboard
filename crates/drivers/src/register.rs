@@ -3,7 +3,6 @@ use core::ptr::write_volatile;
 pub(crate) mod gpio;
 pub(crate) mod io;
 pub(crate) mod ipsr;
-pub(crate) mod pads;
 pub(crate) mod primask;
 pub(crate) mod resets;
 pub(crate) mod sio;
