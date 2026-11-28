@@ -1,6 +1,6 @@
 use core::ptr::write_volatile;
 
-use crate::register::{gpio::pins::Pins, io::IO_BANK0_BASE_ADDR};
+use crate::{gpio::pins::Pins, register::io::IO_BANK0_BASE_ADDR};
 
 const GPIO_CTRL_BASE_ADDR: usize = IO_BANK0_BASE_ADDR + 0x04;
 const GPIO_CTRL_ADDR_OFFSET: usize = 0x08;

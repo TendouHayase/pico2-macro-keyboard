@@ -1,6 +1,6 @@
 use super::sealed::Sealed;
 use super::{Null, Pin};
-use crate::register::gpio::pins::Pins::{self, *};
+use crate::gpio::pins::Pins::{self, *};
 
 pub trait PinId: Sealed {
     const PIN: Pins;

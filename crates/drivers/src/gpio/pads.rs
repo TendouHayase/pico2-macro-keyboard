@@ -1,6 +1,6 @@
 const PADS_BANK0_BASE: usize = 0x40038000;
 use crate::{
-    register::gpio::pins::Pins,
+    gpio::pins::Pins,
     register::{atomic_clear, atomic_set},
 };
 
