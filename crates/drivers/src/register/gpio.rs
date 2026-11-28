@@ -3,6 +3,7 @@ mod function;
 mod id;
 mod pads;
 mod pins;
+mod sio;
 
 pub use function::*;
 pub use id::*;
