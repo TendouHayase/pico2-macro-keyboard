@@ -9,10 +9,7 @@ pub use function::*;
 pub use id::*;
 pub use pins::*;
 
-use core::{
-    marker::PhantomData,
-    sync::atomic::{AtomicBool, Ordering::AcqRel},
-};
+use core::marker::PhantomData;
 
 mod sealed {
     pub trait Sealed {}
@@ -40,17 +37,5 @@ impl<I: id::PinId, F: function::FuncSelect> Pin<I, F> {
 
     pub fn id(&self) -> Pins {
         I::PIN
-    }
-}
-
-static TAKEN: AtomicBool = AtomicBool::new(false);
-
-impl Gpios {
-    pub fn take() -> Option<Self> {
-        if TAKEN.swap(true, AcqRel) {
-            None
-        } else {
-            Some(Self::new())
-        }
     }
 }

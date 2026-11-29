@@ -19,7 +19,7 @@ macro_rules! pin_ids {
         }
 
         impl Gpios {
-            pub(super) const fn new() -> Self {
+            pub(crate) const fn new() -> Self {
                 Self {$($field: Pin::new(),)*}
             }
         }
