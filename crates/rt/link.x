@@ -38,6 +38,7 @@ SECTIONS {
   {
     _sbss = .;
     *(.bss .bss.*);
+    . = ALIGN(4);
     _ebss = .;
   } > RAM
 
@@ -45,7 +46,7 @@ SECTIONS {
   {
     _sdata = .;
     *(.data .data.*);
-     . = ALIGN(4);
+    . = ALIGN(4);
     _edata = .;
   } > RAM
 
