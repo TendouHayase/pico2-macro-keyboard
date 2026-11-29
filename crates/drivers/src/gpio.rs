@@ -5,9 +5,12 @@ mod pads;
 mod pins;
 mod sio;
 
+pub(crate) use sio::*;
+
 pub use function::*;
 pub use id::*;
 pub use pins::*;
+pub use sio::Level;
 
 use core::marker::PhantomData;
 
