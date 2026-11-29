@@ -11,6 +11,8 @@ pub use pins::*;
 
 use core::marker::PhantomData;
 
+use pads::{clear_ie, clear_iso, clear_od, set_ie, set_od};
+
 mod sealed {
     pub trait Sealed {}
 }
@@ -31,7 +33,18 @@ impl<I: id::PinId, F: function::FuncSelect> Pin<I, F> {
         G: function::FuncSelect,
         I: function::AllowsFunction<G>,
     {
+        if G::PAD_OD {
+            set_od(I::PIN);
+        } else {
+            clear_od(I::PIN);
+        }
+        if G::PAD_IE {
+            set_ie(I::PIN);
+        } else {
+            clear_ie(I::PIN);
+        }
         unsafe { ctrl::write_func_sel(I::PIN, G::FUNCSEL.into()) };
+        clear_iso(I::PIN);
         Pin::new()
     }
 

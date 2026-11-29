@@ -3,6 +3,8 @@ use super::sealed::Sealed;
 
 pub trait FuncSelect: Sealed {
     const FUNCSEL: u8;
+    const PAD_IE: bool;
+    const PAD_OD: bool;
 }
 
 pub trait AllowsFunction<F: FuncSelect>: PinId {}
@@ -14,6 +16,8 @@ macro_rules! functions {
             impl Sealed for $name {}
             impl FuncSelect for $name {
                 const FUNCSEL: u8 = $funcsel;
+                const PAD_IE: bool = true;
+                const PAD_OD: bool = false;
             }
         )+
     };
@@ -34,7 +38,14 @@ functions! {
     Clock   => 9;
     Usb     => 10;
     UartAux => 11;
-    Null    => 0x1f;
+}
+
+pub struct Null;
+impl Sealed for Null {}
+impl FuncSelect for Null {
+    const FUNCSEL: u8 = 0x1f;
+    const PAD_IE: bool = false;
+    const PAD_OD: bool = true;
 }
 
 macro_rules! supported_by_all {
