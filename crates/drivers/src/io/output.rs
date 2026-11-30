@@ -39,7 +39,7 @@ impl Output {
         !self.is_high()
     }
 
-    pub fn level(&self) -> Level {
+    pub fn get_level(&self) -> Level {
         self.level
     }
 }
