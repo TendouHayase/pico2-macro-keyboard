@@ -25,8 +25,8 @@ const CLEAR_ALIAS: usize = 0x3000;
 ///
 /// Concurrent calls on the same register are allowed: the alias makes the
 /// update atomic in hardware.
-pub(crate) unsafe fn atomic_xor(addr: *mut u32, bit: u32) {
-    unsafe { write_volatile((addr as usize + XOR_ALIAS) as *mut u32, bit) };
+pub(crate) unsafe fn atomic_xor(addr: *mut u32, bits: u32) {
+    unsafe { write_volatile((addr as usize + XOR_ALIAS) as *mut u32, bits) };
 }
 
 /// Writes `bit` to the atomic set alias of the register at `addr`.
@@ -34,8 +34,8 @@ pub(crate) unsafe fn atomic_xor(addr: *mut u32, bit: u32) {
 ///
 /// # Safety
 /// Same requirements as [`atomic_xor`].
-pub(crate) unsafe fn atomic_set(addr: *mut u32, bit: u32) {
-    unsafe { write_volatile((addr as usize + SET_ALIAS) as *mut u32, bit) };
+pub(crate) unsafe fn atomic_set(addr: *mut u32, bits: u32) {
+    unsafe { write_volatile((addr as usize + SET_ALIAS) as *mut u32, bits) };
 }
 
 /// Writes `bit` to the atomic clear alias of the register at `addr`.
@@ -43,6 +43,6 @@ pub(crate) unsafe fn atomic_set(addr: *mut u32, bit: u32) {
 ///
 /// # Safety
 /// Same requirements as [`atomic_xor`].
-pub(crate) unsafe fn atomic_clear(addr: *mut u32, bit: u32) {
-    unsafe { write_volatile((addr as usize + CLEAR_ALIAS) as *mut u32, bit) };
+pub(crate) unsafe fn atomic_clear(addr: *mut u32, bits: u32) {
+    unsafe { write_volatile((addr as usize + CLEAR_ALIAS) as *mut u32, bits) };
 }
