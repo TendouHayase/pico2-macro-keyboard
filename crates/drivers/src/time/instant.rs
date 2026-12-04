@@ -12,7 +12,7 @@ impl Instant {
     #[inline]
     pub fn now() -> Instant {
         Instant {
-            ticks: read_global_tick(),
+            ticks: super::timer::read_global_tick(),
         }
     }
 
@@ -43,23 +43,4 @@ impl Instant {
             ticks: secs * TICK_HZ,
         }
     }
-}
-
-static mut GLOBAL_TICK: Instant = Instant { ticks: 0 };
-
-#[unsafe(no_mangle)]
-extern "C" fn increase_global_tick() {
-    // SAFETY: Called only from the timer ISR, so there is a single writer.
-    // On a single core, thread-mode readers cannot preempt this ISR, and no
-    // higher-priority ISR reads the tick, so no critical section is needed.
-    // Place access only; no reference to `GLOBAL_TICK` is created.
-    unsafe { GLOBAL_TICK.ticks += 1 };
-}
-
-fn read_global_tick() -> u64 {
-    // SAFETY: The 64-bit load is not atomic on Cortex-M33; interrupts are
-    // disabled inside `free`, so the timer ISR cannot cause a torn read.
-    // Relies on `free` acting as a compiler barrier. Value is copied; no
-    // reference to `GLOBAL_TICK` is created.
-    crate::interrupt::free(|| unsafe { GLOBAL_TICK.ticks })
 }
