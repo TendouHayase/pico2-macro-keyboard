@@ -1,6 +1,7 @@
 mod ctrl;
 mod function;
 mod id;
+mod interrupt;
 mod pads;
 mod pins;
 mod sio;
@@ -14,7 +15,7 @@ pub use sio::Level;
 
 use core::marker::PhantomData;
 
-use pads::{clear_ie, clear_iso, clear_od, set_ie, set_od};
+pub(crate) use pads::*;
 
 mod sealed {
     pub trait Sealed {}
