@@ -3,7 +3,6 @@ resolver = "3"
 members = ["crates/*"]
 
 [profile.dev]
-opt-level = 1
 debug = true
 
 [profile.release]
