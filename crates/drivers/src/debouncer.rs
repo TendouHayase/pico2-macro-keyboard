@@ -6,7 +6,7 @@ pub struct Debouncer {
 }
 
 impl Debouncer {
-    const MAX_COUNT: u16 = 300;
+    const MAX_COUNT: u16 = 5;
 
     pub fn new(initial_state: ButtonState) -> Self {
         Self {

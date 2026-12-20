@@ -3,7 +3,7 @@
 mod address;
 pub mod constant;
 mod cpu;
-mod debouncer;
+pub mod debouncer;
 pub mod error;
 pub mod gpio;
 mod init;

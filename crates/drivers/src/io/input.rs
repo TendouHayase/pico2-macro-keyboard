@@ -1,5 +1,8 @@
-use crate::gpio::{
-    Level, Pin, PinId, Pins, Sio, clear_oe, clear_pde, clear_pue, get_input, set_pde, set_pue,
+use crate::{
+    gpio::{
+        Level, Pin, PinId, Pins, Sio, clear_oe, clear_pde, clear_pue, get_input, set_pde, set_pue,
+    },
+    io::ButtonState,
 };
 
 pub struct Input {
@@ -47,12 +50,6 @@ impl Input {
         set_pde(self.pin);
         self.reversed = false;
     }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum ButtonState {
-    Pressed,
-    Released,
 }
 
 impl<I: PinId> Pin<I, Sio> {
