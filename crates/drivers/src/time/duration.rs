@@ -3,6 +3,8 @@ use core::{
     ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Sub, SubAssign},
 };
 
+use crate::constant::{GCD_1G, GCD_1K, GCD_1M, TICK_HZ};
+
 #[derive(Debug, Default, Copy, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Duration(pub u64);
 
@@ -21,6 +23,26 @@ impl Duration {
 
     pub fn checked_div(self, rhs: u32) -> Option<Duration> {
         self.0.checked_div(rhs as _).map(Duration)
+    }
+
+    pub const fn from_ticks(ticks: u64) -> Self {
+        Self(ticks)
+    }
+
+    pub const fn from_nanos(nanos: u64) -> Self {
+        Self(nanos * (TICK_HZ / GCD_1G) / (1_000_000_000 / GCD_1G))
+    }
+
+    pub const fn from_micros(micros: u64) -> Self {
+        Self(micros * (TICK_HZ / GCD_1M) / (1_000_000 / GCD_1M))
+    }
+
+    pub const fn from_millis(millis: u64) -> Self {
+        Self(millis * (TICK_HZ / GCD_1K) / (1_000 / GCD_1K))
+    }
+
+    pub const fn from_secs(secs: u64) -> Self {
+        Self(secs * TICK_HZ)
     }
 }
 
