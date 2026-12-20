@@ -1,4 +1,9 @@
-use crate::constant::{GCD_1G, GCD_1K, GCD_1M, TICK_HZ};
+use core::ops::{Add, Sub, SubAssign};
+
+use crate::{
+    constant::{GCD_1G, GCD_1K, GCD_1M, TICK_HZ},
+    time::Duration,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Instant {
@@ -14,6 +19,10 @@ impl Instant {
         Instant {
             ticks: super::timer::read_global_tick(),
         }
+    }
+
+    pub fn checked_sub(self, rhs: Instant) -> Option<Duration> {
+        self.ticks.checked_sub(rhs.ticks).map(Duration)
     }
 
     pub const fn from_ticks(ticks: u64) -> Self {
@@ -42,5 +51,19 @@ impl Instant {
         Self {
             ticks: secs * TICK_HZ,
         }
+    }
+}
+
+impl Sub for Instant {
+    type Output = Duration;
+    fn sub(self, rhs: Self) -> Self::Output {
+        self.checked_sub(rhs)
+            .expect("overflow when subtracting durations")
+    }
+}
+
+impl From<Instant> for Duration {
+    fn from(value: Instant) -> Self {
+        Duration(value.ticks)
     }
 }
