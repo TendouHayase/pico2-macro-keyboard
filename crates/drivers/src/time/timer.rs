@@ -15,7 +15,7 @@ const TIMER0_CYCLES_ADDR: usize = TICKS_BASE_ADDR + TIMER0_CYCLES_ADDR_OFFSET;
 
 const TIMER0_NEXT_TICK_DURATION: u32 = 12;
 
-pub fn init() {
+pub(crate) fn init() {
     clear_reset(Register::Timer0);
     wait_reset_done(Register::Timer0);
     unsafe { atomic_clear(TIMER0_CTRL_ADDR as *mut u32, 1 << 0) };
@@ -23,7 +23,7 @@ pub fn init() {
         write_volatile(TIMER0_CYCLES_ADDR as *mut u32, TIMER0_NEXT_TICK_DURATION);
     }
     unsafe {
-        atomic_set(TIMER0_CYCLES_ADDR as *mut u32, 1 << 0);
+        atomic_set(TIMER0_CTRL_ADDR as *mut u32, 1 << 0);
     }
 }
 
