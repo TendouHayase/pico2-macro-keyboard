@@ -1,4 +1,7 @@
 pub mod delay;
-pub mod duration;
-pub mod instant;
+mod duration;
+mod instant;
 pub mod timer;
+
+pub use duration::*;
+pub use instant::*;
