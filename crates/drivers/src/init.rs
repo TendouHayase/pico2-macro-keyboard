@@ -17,6 +17,8 @@ pub fn init() -> Option<Peripherals> {
         clear_reset(Register::IoBank0);
         wait_reset_done(Register::IoBank0);
 
+        crate::time::timer::init();
+
         Some(Peripherals {
             gpios: Gpios::new(),
         })
